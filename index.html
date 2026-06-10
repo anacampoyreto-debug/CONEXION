@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Ubertas | Libro de la Conexión</title>
+  <style>
+    :root{
+      --bg:#140f0a;
+      --paper:#f4e5c4;
+      --paper2:#fff6dc;
+      --ink:#3b2414;
+      --gold:#c99b45;
+      --green:#3d7a57;
+      --green-dark:#28513a;
+      --shadow:rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top, rgba(255,218,142,.18), transparent 35%),
+        linear-gradient(135deg,#120c08,#2b1a0d 55%,#100b07);
+      color:var(--ink);
+      min-height:100vh;
+      padding:28px;
+    }
+
+    .library{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .hero{
+      background:
+        linear-gradient(rgba(20,12,6,.42), rgba(20,12,6,.68)),
+        url("biblioteca-ubertas.jpg");
+      background-size:cover;
+      background-position:center;
+      border:3px solid var(--gold);
+      border-radius:28px;
+      min-height:270px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:35px 20px;
+      box-shadow:0 18px 45px var(--shadow);
+      color:#fff4d6;
+      margin-bottom:26px;
+    }
+
+    .hero-box{
+      background:rgba(31,18,8,.72);
+      border:1px solid rgba(255,226,155,.55);
+      border-radius:22px;
+      padding:28px;
+      backdrop-filter: blur(2px);
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(2rem, 5vw, 4.4rem);
+      letter-spacing:.5px;
+      text-shadow:0 3px 10px rgba(0,0,0,.55);
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:clamp(1.1rem,2.5vw,1.6rem);
+      color:#ffe9aa;
+    }
+
+    .intro{
+      background:linear-gradient(180deg,var(--paper2),var(--paper));
+      border:2px solid var(--gold);
+      border-radius:22px;
+      padding:22px;
+      text-align:center;
+      box-shadow:0 10px 30px var(--shadow);
+      margin-bottom:24px;
+    }
+
+    .intro h2{
+      margin:0 0 8px;
+      font-size:2rem;
+    }
+
+    .intro p{
+      margin:0;
+      font-size:1.25rem;
+      font-weight:bold;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:18px;
+    }
+
+    @media(max-width:900px){
+      .grid{grid-template-columns:repeat(2, minmax(0,1fr));}
+    }
+
+    @media(max-width:620px){
+      body{padding:14px;}
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background:linear-gradient(180deg,#fff4d0,#ecd29b);
+      border:2px solid var(--gold);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 10px 28px var(--shadow);
+    }
+
+    .card-header{
+      width:100%;
+      border:0;
+      background:linear-gradient(135deg,var(--green),var(--green-dark));
+      color:#fff7d7;
+      padding:18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:1.1rem;
+      font-weight:bold;
+      cursor:pointer;
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .card-header:hover{
+      filter:brightness(1.08);
+    }
+
+    .arrow{
+      transition:transform .25s ease;
+      font-size:1.2rem;
+    }
+
+    .card.open .arrow{
+      transform:rotate(180deg);
+    }
+
+    .card-content{
+      display:none;
+      padding:16px;
+    }
+
+    .card.open .card-content{
+      display:block;
+    }
+
+    details{
+      background:rgba(255,255,255,.42);
+      border:1px solid rgba(116,78,31,.25);
+      border-radius:14px;
+      padding:12px 14px;
+      margin:10px 0;
+    }
+
+    summary{
+      cursor:pointer;
+      font-weight:bold;
+      color:#2b4f37;
+      font-size:1rem;
+    }
+
+    .text{
+      margin-top:10px;
+      line-height:1.55;
+      font-size:.98rem;
+    }
+
+    .text ul, .text ol{
+      padding-left:22px;
+      margin:8px 0;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#2f6144;
+      color:#fff7d7;
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:.82rem;
+      margin:4px 4px 8px 0;
+    }
+
+    .small-title{
+      font-weight:bold;
+      margin-top:10px;
+    }
+
+    .footer{
+      text-align:center;
+      color:#f5dfac;
+      margin:28px 0 8px;
+      font-size:.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="library">
+
+    <section class="hero">
+      <div class="hero-box">
+        <h1>📚 Biblioteca Ubertas</h1>
+        <p class="subtitle">Empieza la diversión</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>📜 Libro de la Conexión</h2>
+      <p>✨ Elige una actividad y comienza la aventura.</p>
+    </section>
+
+    <section class="grid">
+
+      <!-- STOP DE LOS SUEÑOS -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Stop de los Sueños</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Sueños</span><span class="tag">Conversación</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Cada jugador coge un folio y lo coloca en horizontal.</li>
+                <li>Se dibuja una tabla con las categorías del juego.</li>
+                <li>Una persona recita el abecedario mentalmente.</li>
+                <li>Otra persona dice: <strong>STOP</strong>.</li>
+                <li>Todos escriben respuestas que empiecen por esa letra.</li>
+                <li>Quien termina primero dice <strong>STOP</strong> y todos paran.</li>
+                <li>Se leen las respuestas y se comentan las más interesantes.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Categorías</summary>
+            <div class="text">
+              <ul>
+                <li>Lugar donde viviría un año</li>
+                <li>Profesión que probaría</li>
+                <li>Deporte que aprendería</li>
+                <li>Persona que me gustaría conocer</li>
+                <li>Proyecto que haría</li>
+                <li>Viaje soñado</li>
+                <li>Habilidad que me gustaría dominar</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplo</summary>
+            <div class="text">
+              <p><strong>Letra P:</strong></p>
+              <ul>
+                <li>Lugar: Portugal</li>
+                <li>Profesión: Psicóloga</li>
+                <li>Deporte: Pádel</li>
+                <li>Persona: Pau Gasol</li>
+                <li>Proyecto: Podcast familiar</li>
+                <li>Viaje: París</li>
+                <li>Habilidad: Pintar</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Variantes</summary>
+            <div class="text">
+              <ul>
+                <li><strong>Sin puntos:</strong> se juega solo para conversar.</li>
+                <li><strong>Con puntos:</strong> 10 puntos si nadie repite, 5 si alguien coincide, 0 si queda vacío.</li>
+                <li><strong>Modo tranquilo:</strong> nadie dice STOP; se dan 3 minutos.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- STOP DE LA VIDA -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Stop de la Vida</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Valores</span><span class="tag">Familia</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Se escribe una tabla en horizontal.</li>
+                <li>Se elige una letra al azar.</li>
+                <li>Cada persona completa las categorías con esa letra.</li>
+                <li>Al terminar, se leen las respuestas.</li>
+                <li>Después se elige una respuesta de cada jugador para comentarla.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Categorías</summary>
+            <div class="text">
+              <ul>
+                <li>Algo que me hace feliz</li>
+                <li>Algo que agradezco</li>
+                <li>Algo que admiro</li>
+                <li>Algo que me gustaría mejorar</li>
+                <li>Valor importante para mí</li>
+                <li>Reto que me gustaría superar</li>
+                <li>Algo que me da esperanza</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Preguntas para profundizar</summary>
+            <div class="text">
+              <ul>
+                <li>¿Por qué has elegido esa palabra?</li>
+                <li>¿Eso sigue siendo importante para ti ahora?</li>
+                <li>¿Qué pequeño paso podrías dar esta semana?</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- STOP DE LOS VIAJES -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Stop de los Viajes</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Viajes</span><span class="tag">Aventura</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Cada jugador prepara una tabla en horizontal.</li>
+                <li>Se elige una letra.</li>
+                <li>Se completan las categorías de viaje.</li>
+                <li>El primero que termine dice STOP.</li>
+                <li>Se comparten respuestas y se elige el viaje más apetecible.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Categorías</summary>
+            <div class="text">
+              <ul>
+                <li>País</li>
+                <li>Ciudad</li>
+                <li>Monumento</li>
+                <li>Comida típica</li>
+                <li>Actividad</li>
+                <li>Objeto que llevaría</li>
+                <li>Recuerdo que me gustaría crear</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplo</summary>
+            <div class="text">
+              <p><strong>Letra A:</strong> Argentina, Atenas, Alhambra, arroz, aventura, abrigo, atardecer.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- STOP GRANDES IDEAS -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Stop de las Grandes Ideas</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Pensamiento</span><span class="tag">Debate suave</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Se elige una letra.</li>
+                <li>Cada persona completa la tabla.</li>
+                <li>No importa ganar: lo importante es explicar una respuesta.</li>
+                <li>Al final, cada jugador elige la idea que más le gustaría comentar.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Categorías</summary>
+            <div class="text">
+              <ul>
+                <li>Algo que considero bello</li>
+                <li>Algo que considero justo</li>
+                <li>Algo que me da miedo</li>
+                <li>Algo que me hace feliz</li>
+                <li>Algo que cambiaría del mundo</li>
+                <li>Algo que me gustaría aprender</li>
+                <li>Una pregunta importante</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Preguntas para conversar</summary>
+            <div class="text">
+              <ul>
+                <li>¿Por qué eso te parece justo?</li>
+                <li>¿Crees que todo el mundo pensaría igual?</li>
+                <li>¿Qué cambiaría si esa idea se cumpliera?</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- QUE PREFIERES -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 ¿Qué prefieres?</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Decisiones</span><span class="tag">Humor</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Una persona lee una pregunta con dos opciones.</li>
+                <li>Cada jugador elige una opción.</li>
+                <li>Debe explicar brevemente por qué la elige.</li>
+                <li>Los demás pueden hacer una pregunta, pero sin discutir demasiado.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Viajes</summary>
+            <div class="text">
+              <ul>
+                <li>¿Vivir un año en Japón o recorrer Europa en tren?</li>
+                <li>¿Hotel cómodo o aventura en autocaravana?</li>
+                <li>¿Playa salvaje o ciudad llena de museos?</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Fútbol</summary>
+            <div class="text">
+              <ul>
+                <li>¿Ser el mejor jugador del equipo o el mejor capitán?</li>
+                <li>¿Meter el gol decisivo o dar la asistencia decisiva?</li>
+                <li>¿Entrenar con Messi o jugar un partido con Cristiano?</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Vida</summary>
+            <div class="text">
+              <ul>
+                <li>¿Tener más tiempo o más dinero?</li>
+                <li>¿Ser famoso o vivir tranquilo?</li>
+                <li>¿Aprender todos los idiomas o tocar todos los instrumentos?</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- HISTORIAS REALES -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Historias Reales</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Recuerdos</span><span class="tag">Narración</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Se elige una tarjeta o una pregunta.</li>
+                <li>Una persona cuenta una historia real relacionada.</li>
+                <li>Los demás escuchan sin interrumpir.</li>
+                <li>Al final pueden hacer dos preguntas.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Historias divertidas</summary>
+            <div class="text">
+              <ul>
+                <li>Una vez que me dio mucha vergüenza.</li>
+                <li>Una metedura de pata que ahora me da risa.</li>
+                <li>Un momento en el que no pude parar de reír.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Historias de superación</summary>
+            <div class="text">
+              <ul>
+                <li>Una vez que me dio miedo algo y lo hice.</li>
+                <li>Un esfuerzo que mereció la pena.</li>
+                <li>Un error del que aprendí.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Historias de viajes</summary>
+            <div class="text">
+              <ul>
+                <li>Mi mejor recuerdo de un viaje.</li>
+                <li>Un lugar al que volvería.</li>
+                <li>Una aventura que salió diferente a lo previsto.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- RANKING FAMILIAR -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Ranking Familiar</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Gustos</span><span class="tag">Comparar</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Se elige un tema.</li>
+                <li>Cada jugador hace su top 5 en secreto.</li>
+                <li>Después se leen los rankings.</li>
+                <li>Se buscan coincidencias y diferencias.</li>
+                <li>Se puede crear un ranking final familiar.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Temas</summary>
+            <div class="text">
+              <ul>
+                <li>Top 5 países para visitar</li>
+                <li>Top 5 películas</li>
+                <li>Top 5 comidas</li>
+                <li>Top 5 futbolistas</li>
+                <li>Top 5 habilidades que aprenderíamos</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- AFORTUNADAMENTE -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Afortunadamente / Desafortunadamente</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Improvisación</span><span class="tag">Risa</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Una persona empieza una historia con “Afortunadamente...”</li>
+                <li>La siguiente continúa con “Desafortunadamente...”</li>
+                <li>Se alternan frases positivas y negativas.</li>
+                <li>La historia termina cuando todos hayan participado varias veces.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplo de fútbol</summary>
+            <div class="text">
+              <p>Afortunadamente me fichó el Real Madrid.</p>
+              <p>Desafortunadamente me pusieron de portero.</p>
+              <p>Afortunadamente paré un penalti.</p>
+              <p>Desafortunadamente era en propia puerta.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ideas para empezar</summary>
+            <div class="text">
+              <ul>
+                <li>Afortunadamente ganamos un viaje sorpresa.</li>
+                <li>Afortunadamente encontramos un mapa antiguo.</li>
+                <li>Afortunadamente nos invitaron a entrenar con un equipo profesional.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- DOS VERDADES -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Dos Verdades y una Mentira</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Adivinar</span><span class="tag">Conocerse</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Cada persona piensa tres frases sobre sí misma.</li>
+                <li>Dos frases son verdaderas y una es falsa.</li>
+                <li>Los demás intentan adivinar cuál es la mentira.</li>
+                <li>Después la persona explica la historia real.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplo</summary>
+            <div class="text">
+              <ul>
+                <li>He probado comida japonesa.</li>
+                <li>Una vez me perdí en una ciudad.</li>
+                <li>He conocido a un futbolista famoso.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ESCAPE ROOM -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 Escape Room Verbal</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Resolver</span><span class="tag">Imaginación</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Una persona inventa una situación de encierro o misión.</li>
+                <li>Los demás solo pueden hacer preguntas de sí/no.</li>
+                <li>El narrador responde y va dando pistas.</li>
+                <li>El grupo gana si encuentra la solución antes de 10 minutos.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Escenarios</summary>
+            <div class="text">
+              <ul>
+                <li>Estáis atrapados en un estadio vacío.</li>
+                <li>Encontráis una puerta secreta en una biblioteca antigua.</li>
+                <li>El tren se para en mitad de la montaña.</li>
+                <li>Una llave aparece dentro de una caja cerrada.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- EL FICHAJE -->
+      <article class="card">
+        <button class="card-header">
+          <span>🟢 El Fichaje</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Fútbol</span><span class="tag">Estrategia</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Cada jugador tiene un presupuesto ficticio de 100 millones.</li>
+                <li>Se prepara una lista de futbolistas con precios.</li>
+                <li>Cada persona debe crear el mejor equipo posible.</li>
+                <li>Después se defiende la elección del equipo.</li>
+                <li>Gana el equipo más equilibrado, no necesariamente el más caro.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Reglas</summary>
+            <div class="text">
+              <ul>
+                <li>Debe haber portero, defensa, centrocampista y delantero.</li>
+                <li>No se puede superar el presupuesto.</li>
+                <li>Hay que explicar la estrategia.</li>
+                <li>Se valora equilibrio, mentalidad y trabajo en equipo.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Variantes</summary>
+            <div class="text">
+              <ul>
+                <li>Equipo de leyendas.</li>
+                <li>Equipo sub-21.</li>
+                <li>Equipo solo de LaLiga.</li>
+                <li>Equipo familiar: cada jugador representa una cualidad.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="footer">📚 Biblioteca Ubertas · Libro de la Conexión</p>
+
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      const btn = card.querySelector(".card-header");
+      btn.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>
